@@ -46,7 +46,7 @@ class SubjectController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
-        // 1. ඔයාගේ දැනට තියෙන Logic එක (කිසිම වෙනසක් නැත)
+        
         if ($user->role === 'teacher' && $user->teacher) {
             $subject = $user->teacher->section === 'AL'
                 ? ALSubjects::where('subject_code', $subject_code)->firstOrFail()
@@ -63,7 +63,7 @@ class SubjectController extends Controller
             abort(404);
         }
 
-        // 2. අලුතින් එකතු වෙන Course Materials & Past Papers
+        // 2. new added Course Materials & Past Papers
         $lessons = SubjectMaterial::where('subject_code', $subject_code)
             ->where('category', 'lesson')
             ->latest()
@@ -80,13 +80,13 @@ class SubjectController extends Controller
             ->latest()
             ->get();
 
-        // 4. Enrolled Students & Marks (Role එක අනුව)
+        // 4. Enrolled Students & Marks 
         $enrolledStudents = collect();
         $marksByStudent = collect();
 
         if ($user->role === 'teacher') {
             if ($user->teacher->section === 'OL') {
-                $studentUserIds = StudentOlSubject::whereJsonContains('compulsory_subjects', $subject->id)
+                $studentUserIds = StudentOlSubject::whereJsonContains('main_subjects', $subject->id)
                     ->orWhereJsonContains('main_subjects', $subject->id)
                     ->orWhere('basket_1_id', $subject->id)
                     ->orWhere('basket_2_id', $subject->id)
@@ -109,7 +109,7 @@ class SubjectController extends Controller
                 ->where('user_id', $user->id)
                 ->get();
         }
-
+    
         return view('pages.subject-content', compact(
             'subject',
             'studentGrade',

@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
 
 return new class extends Migration
 {
@@ -20,7 +20,7 @@ return new class extends Migration
             $table->text('student_note')->nullable();
             $table->timestamps();
 
-            $table->unique(['assignment_id', 'user_id']); // එක් ළමයෙක්ට එක submission එකයි (re-upload කළොත් update වෙනවා)
+            $table->unique(['assignment_id', 'user_id']); //one student one submission (re-upload update )
         });
     }
 

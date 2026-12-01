@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
@@ -56,9 +57,11 @@ Route::middleware('auth')->group(function () {
         return view('pages.inbox');
     })->name('inbox');
 
-    Route::get('/dashboard/profile', function () {
-        return view('pages.profile');
-    })->name('profile');
+    // Route::get('/dashboard/profile', function () {
+    //     return view('pages.profile');
+    // })->name('profile');
+
+    Route::get('dashboard/profile', [UserController::class, 'show'])->name('profile.show');
 
     Route::get('dashboard/users', function () {
         return view('pages.users');

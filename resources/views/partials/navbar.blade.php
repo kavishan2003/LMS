@@ -12,7 +12,7 @@
                             d="M5 7h14M5 12h14M5 17h10" />
                     </svg>
                 </button>
-                <a href="#" class="flex ms-2 md:me-40">
+                <a href="{{ route('dashboard') }}" class="flex ms-2 md:me-40">
                     <i class="fa-solid fa-graduation-cap text-2xl" style="color: rgb(177, 151, 252);"></i>
                     <span class="self-center text-lg text-blue-900 font-semibold md:flex hidden">LEARNMS</span>
                 </a>
@@ -212,30 +212,30 @@
 
                             </p>
                             <p class="text-sm text-body truncate" role="none">
-                                @if (Auth::user()->grade_label)
+                                {{-- @if (Auth::user()->grade_label)
                                     <span class="text-sm ms-10 font-medium text-gray-600">
                                         ({{ Auth::user()->grade_label }} )
                                     </span><br>
-                                @endif
+                                @endif --}}
                                 <span class="text-sm capitalize" style="">{{ Auth::user()->role }}</span>
                             </p>
                         </div>
                         <ul class="p-2 text-sm text-body font-medium" role="none">
                             <li>
-                                <a href="#"
+                                <a href="{{ route('dashboard') }}"
                                     class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
                                     role="menuitem">Dashboard</a>
                             </li>
                             <li>
-                                <a href="#"
+                                <a href="{{ route('profile.show') }}"
                                     class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
                                     role="menuitem">Settings</a>
                             </li>
-                            <li>
+                            {{-- <li>
                                 <a href="#"
                                     class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
                                     role="menuitem">Earnings</a>
-                            </li>
+                            </li> --}}
                             <li>
                                 <form action="{{ route('logout') }}" method="POST">
                                     @csrf
