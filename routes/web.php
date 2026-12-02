@@ -1,21 +1,21 @@
 <?php
 
+use App\Http\Controllers\ALStudentSubjectController;
+use App\Http\Controllers\AssignmentController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\FeedbackController;
+use App\Http\Controllers\LeaderboardController;
+use App\Http\Controllers\OLStudentSubjectController;
+use App\Http\Controllers\PasswordResetController;
+use App\Http\Controllers\StudentMarkController;
+use App\Http\Controllers\SubjectController;
+use App\Http\Controllers\SubjectMaterialController;
+use App\Http\Controllers\TeacherController;
+use App\Http\Controllers\UserController;
+use App\Http\Middleware\PreventDuplicateSubjectSelection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\EventController;
-use App\Http\Controllers\SubjectController;
-use App\Http\Controllers\TeacherController;
-use App\Http\Controllers\FeedbackController;
-use App\Http\Controllers\AssignmentController;
-use App\Http\Controllers\LeaderboardController;
-use App\Http\Controllers\StudentMarkController;
-use App\Http\Controllers\PasswordResetController;
-use App\Http\Controllers\SubjectMaterialController;
-use App\Http\Controllers\ALStudentSubjectController;
-use App\Http\Controllers\OLStudentSubjectController;
-use App\Http\Middleware\PreventDuplicateSubjectSelection;
 
 Route::middleware('guest')->group(function () {
     // 1. Show "Forgot Password" email input form
@@ -41,8 +41,9 @@ Route::middleware('guest')->group(function () {
 
     Route::post('/login', [AuthController::class, 'login'])->name('login.store');
 
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
+
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->group(function () {
 

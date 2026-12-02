@@ -18,6 +18,7 @@ use Illuminate\Notifications\Notifiable;
     'gender',
     'role',
     'dob',
+    'profile_photo_path',
     'password', ])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable

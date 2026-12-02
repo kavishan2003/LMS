@@ -55,8 +55,19 @@
             <div class="col-span-full xl:col-auto">
                 <div class="p-4 mb-4 bg-white border border-gray-200 rounded-lg shadow-sm 2xl:col-span-2 sm:p-6">
                     <div class="items-center sm:flex xl:block 2xl:flex sm:space-x-4 xl:space-x-0 2xl:space-x-4">
-                        <img class="mb-4 rounded-lg w-28 h-28 sm:mb-0 xl:mb-4 2xl:mb-0"
-                            src="{{ asset('images/profile/default.png') }}" alt="Jese picture">
+                        @php
+                            $user = Auth::user();
+                            $avatarUrl = $user->profile_photo_path
+                                ? asset('storage/' . $user->profile_photo_path)
+                                : 'https://ui-avatars.com/api/?name=' .
+                                    urlencode($user->name) .
+                                    '&background=2563EB&color=FFFFFF&bold=true';
+                        @endphp
+
+                        <img src="{{ $avatarUrl }}" alt="{{ $user->name }}"
+                            class="mb-4 rounded-lg w-28 h-28 sm:mb-0 xl:mb-4 2xl:mb-0">
+                         {{-- <img class="mb-4 rounded-lg w-28 h-28 sm:mb-0 xl:mb-4 2xl:mb-0" 
+                        src="{{ asset('images/profile/default.png') }}" alt="Jese picture"> --}}
                         <div>
                             <h3 class="mb-1 text-xl font-bold text-gray-900">Profile picture</h3>
                             <div class="mb-4 text-sm text-gray-500">

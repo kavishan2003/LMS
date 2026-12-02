@@ -214,7 +214,7 @@
         passwordInput.addEventListener('input', function() {
             const val = passwordInput.value;
 
-            // Password type කරන්න පටන් ගත්තම විතරක් box එක පෙන්නනවා
+            // show/hide the strength box based on input length
             if (val.length > 0) {
                 strengthBox.classList.remove('hidden');
             } else {
@@ -223,7 +223,7 @@
 
             let score = 0;
 
-            // එක් එක් condition එක check කිරීම
+            // check each requirement and update the UI accordingly
             for (const key in requirements) {
                 const item = requirements[key];
                 const dot = item.el.querySelector('.dot');
@@ -242,7 +242,7 @@
                 }
             }
 
-            // Strength level එක අනුව පාට සහ label එක වෙනස් කිරීම
+            // separate levels for password strength
             const levels = [{
                     label: 'Very Weak',
                     color: 'bg-red-500',
@@ -286,7 +286,7 @@
             checkPasswordMatch();
         });
 
-        // Confirm password එක ගැලපෙනවද කියලා real-time check කිරීම
+        // check if passwords match and update the message accordingly
         confirmInput.addEventListener('input', checkPasswordMatch);
 
         function checkPasswordMatch() {

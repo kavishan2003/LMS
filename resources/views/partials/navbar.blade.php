@@ -195,8 +195,19 @@
                             class="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600"
                             aria-expanded="false" data-dropdown-toggle="dropdown-user">
                             <span class="sr-only">Open user menu</span>
-                            <img src="{{ asset('images/profile/default.png') }}" class="w-8 h-8 rounded-full"
-                                src="" alt="user photo">
+                            @php
+                                $user = Auth::user();
+                                $avatarUrl = $user->profile_photo_path
+                                    ? asset('storage/' . $user->profile_photo_path)
+                                    : 'https://ui-avatars.com/api/?name=' .
+                                        urlencode($user->name) .
+                                        '&background=2563EB&color=FFFFFF&bold=true';
+                            @endphp
+
+                            <img src="{{ $avatarUrl }}" alt="{{ $user->name }}"
+                                class="w-8 h-8 rounded-full">
+                            {{-- <img src="{{ asset('images/profile/default.png') }}" class="w-8 h-8 rounded-full"
+                                src="" alt="user photo"> --}}
                         </button>
                     </div>
                     <div class="z-50 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-48"

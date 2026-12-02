@@ -3,15 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use Illuminate\View\View;
-use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\View\View;
 
 class AuthController extends Controller
 {
@@ -43,7 +40,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
-           return view('pages.dashboard')->with('success', 'logged in successfully!');
+            return view('pages.dashboard')->with('success', 'logged in successfully!');
         }
 
         return back()->withErrors([
@@ -60,6 +57,7 @@ class AuthController extends Controller
             'gender' => ['required', 'in:male,female'],
             'role' => ['required', 'in:Teacher,Student'],
             'dob' => ['required', 'date', 'before:today'],
+            'profile_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,gif,svg', 'max:2048'], // Max 2MB
             'password' => [
                 'required',
                 'confirmed',
@@ -70,6 +68,12 @@ class AuthController extends Controller
             ],
         ]);
 
+        // Store profile photo in storage/app/public/profile-photos if uploaded
+        $photoPath = null;
+        if ($request->hasFile('profile_photo')) {
+            $photoPath = $request->file('profile_photo')->store('profile-photos', 'public');
+        }
+
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
@@ -77,6 +81,7 @@ class AuthController extends Controller
             'gender' => $request->gender,
             'role' => $request->role,
             'dob' => $request->dob,
+            'profile_photo_path' => $photoPath,
             'password' => Hash::make($request->password),
         ]);
         $user->save();
@@ -92,6 +97,4 @@ class AuthController extends Controller
             ->with('success', 'Account created successfully!');
 
     }
-
-    
 }
