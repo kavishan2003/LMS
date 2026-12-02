@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
@@ -8,6 +7,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\AssignmentController;
+use App\Http\Controllers\LeaderboardController;
 use App\Http\Controllers\StudentMarkController;
 use App\Http\Controllers\SubjectMaterialController;
 use App\Http\Controllers\ALStudentSubjectController;
@@ -84,9 +84,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('dashboard/ContactTeachers', [TeacherController::class, 'index'])->name('ContactTeachers');
 
-    Route::get('dashboard/leaderboard', function () {
-        return view('pages.leaderboard');
-    })->name('leaderboard');
+    Route::get('/dashboard/leaderboard', [LeaderboardController::class, 'index'])->name('leaderboard');
 
     Route::get('dashboard/passFailCalculator', function () {
         return view('pages.passFailCalculator');

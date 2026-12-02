@@ -235,7 +235,7 @@
                 @endif
 
                 {{-- Papers List --}}
-                <ul class="divide-y divide-default-medium border border-default-medium rounded-base bg-white">
+                {{-- <ul class="divide-y divide-default-medium border border-default-medium rounded-base bg-white">
                     @forelse ($papers as $paper)
                         <li class="p-4 flex items-center justify-between">
                             <div>
@@ -258,7 +258,73 @@
                     @empty
                         <li class="p-4 text-sm text-body">No past papers or model papers uploaded yet.</li>
                     @endforelse
-                </ul>
+                </ul> --}}
+
+                {{-- Display Past Papers Grid --}}
+                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    @forelse ($papers as $paper)
+                        <div
+                            class="flex flex-col justify-between p-5 bg-white border border-default-medium rounded-base shadow-xs hover:shadow-md transition-shadow">
+                            <div>
+                                {{-- Top Badge & Uploaded Time --}}
+                                <div class="flex items-center justify-between mb-3">
+                                    <span
+                                        class="inline-flex items-center px-2.5 py-0.5 rounded-sm text-xs font-semibold uppercase bg-blue-50 text-blue-700 border border-blue-200">
+                                        <svg class="w-3.5 h-3.5 me-1.5" aria-hidden="true"
+                                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M10 3v4a1 1 0 0 1-1 1H5m4 8h6m-6-4h6m4-8v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7.914a1 1 0 0 1 .293-.707l3.914-3.914A1 1 0 0 1 9.914 3H18a1 1 0 0 1 1 1Z" />
+                                        </svg>
+                                        {{ strtoupper($paper->file_extension ?? 'PDF') }}
+                                    </span>
+                                    <span class="text-xs text-body">
+                                        {{ $paper->created_at->diffForHumans() }}
+                                    </span>
+                                </div>
+
+                                {{-- Paper Title --}}
+                                <h4 class="text-base font-semibold tracking-tight text-heading line-clamp-2">
+                                    {{ $paper->title }}
+                                </h4>
+                            </div>
+
+                            {{-- Action Buttons --}}
+                            <div class="flex items-center gap-2 pt-4 mt-4 border-t border-gray-100">
+                                <a href="{{ asset('storage/' . $paper->file_path) }}" target="_blank" download
+                                    class="flex-1 inline-flex items-center justify-center px-3 py-2 text-xs font-medium text-white bg-emerald-600 rounded-base hover:bg-emerald-700 focus:ring-4 focus:ring-emerald-200 transition">
+                                    <svg class="w-3.5 h-3.5 me-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M4 15v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2m-8 1V4m0 12-4-4m4 4 4-4" />
+                                    </svg>
+                                    Download
+                                </a>
+
+                                @if (Auth::user()->role === 'teacher')
+                                    <button type="button" data-modal-target="popup-modal"
+                                        data-modal-toggle="popup-modal"
+                                        onclick="setDeleteAction('{{ route('materials.destroy', $paper->id) }}', '{{ addslashes($paper->title) }}')"
+                                        class="inline-flex items-center justify-center px-3 py-2 text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-base hover:bg-red-600 hover:text-white focus:ring-4 focus:ring-red-100 transition">
+                                        <svg class="w-3.5 h-3.5 me-1" aria-hidden="true"
+                                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" />
+                                        </svg>
+                                        Remove
+                                    </button>
+                                @endif
+                            </div>
+                        </div>
+                    @empty
+                        <p class="p-4 text-sm text-body border border-default-medium rounded-base bg-white col-span-full">
+                            No past papers or model papers uploaded yet.
+                        </p>
+                    @endforelse
+                </div>
+
             </div>
         </div>
 
@@ -276,7 +342,7 @@
                 </svg>
             </button>
         </h2>
-        <div id="accordion-open-body-4" class=" border border-s-0 border-e-0 border-t-0 border-b-default"
+        <div id="accordion-open-body-4" class="border border-s-0 border-e-0 border-t-0 border-b-default"
             aria-labelledby="accordion-open-heading-4">
             <div class="p-6 space-y-6">
 
@@ -312,7 +378,7 @@
                             <label class="block mb-1 text-xs font-medium text-heading">Question Paper / Attachment
                                 (Optional)</label>
                             <input type="file" name="attachment"
-                                class="text-sm border border-default-medium rounded-base bg-white">
+                                class="w-full sm:w-auto text-sm border border-default-medium rounded-base bg-white">
                         </div>
 
                         <button type="submit"
@@ -327,27 +393,68 @@
                     @forelse ($assignments as $assignment)
                         @php $isExpired = now()->greaterThan($assignment->deadline); @endphp
                         <div class="p-5 border border-default-medium rounded-base bg-white shadow-xs">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <h4 class="text-lg font-bold text-heading">{{ $assignment->title }}</h4>
+                            {{-- Header: Title & Deadline Badge --}}
+                            <div class="flex flex-wrap items-start justify-between gap-2">
+                                <div>
+                                    <h4 class="text-lg font-bold text-heading">{{ $assignment->title }}</h4>
+                                    @if ($assignment->instructions)
+                                        <p class="mt-2 text-sm text-body whitespace-pre-line leading-relaxed">
+                                            {{ $assignment->instructions }}</p>
+                                    @endif
+                                </div>
+
                                 <span
-                                    class="text-xs font-semibold px-2.5 py-1 rounded {{ $isExpired ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800' }}">
+                                    class="inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-sm border {{ $isExpired ? 'bg-red-50 text-red-700 border-red-200' : 'bg-amber-50 text-amber-800 border-amber-200' }}">
+                                    <svg class="w-3.5 h-3.5 me-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                    </svg>
                                     Deadline: {{ $assignment->deadline->format('M d, Y h:i A') }}
                                 </span>
                             </div>
 
-                            <p class="mt-2 text-sm text-body whitespace-pre-line">{{ $assignment->instructions }}</p>
+                            {{-- Action Buttons Row (Download Question Sheet + Delete Assignment) --}}
+                            @if ($assignment->attachment_path || Auth::user()->role === 'teacher')
+                                <div
+                                    class="flex flex-wrap items-center justify-between gap-3 pt-4 mt-4 border-t border-gray-100">
+                                    <div>
+                                        @if ($assignment->attachment_path)
+                                            <a href="{{ asset('storage/' . $assignment->attachment_path) }}" download
+                                                class="inline-flex items-center px-3.5 py-2 text-xs font-medium text-white bg-brand rounded-base hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium transition">
+                                                <svg class="w-3.5 h-3.5 me-1.5" aria-hidden="true"
+                                                    xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                    viewBox="0 0 24 24">
+                                                    <path stroke="currentColor" stroke-linecap="round"
+                                                        stroke-linejoin="round" stroke-width="2"
+                                                        d="M4 15v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2m-8 1V4m0 12-4-4m4 4 4-4" />
+                                                </svg>
+                                                Download Question Sheet
+                                            </a>
+                                        @endif
+                                    </div>
 
-                            @if ($assignment->attachment_path)
-                                <a href="{{ asset('storage/' . $assignment->attachment_path) }}" download
-                                    class="inline-block mt-2 text-sm font-medium text-brand hover:underline">
-                                    Download Question Sheet ↓
-                                </a>
+                                    @if (Auth::user()->role === 'teacher')
+                                        <button type="button" data-modal-target="popup-modal"
+                                            data-modal-toggle="popup-modal"
+                                            onclick="setDeleteAction('{{ route('assignments.destroy', $assignment->id) }}', '{{ addslashes($assignment->title) }}')"
+                                            class="inline-flex items-center px-3 py-2 text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-base hover:bg-red-600 hover:text-white focus:ring-4 focus:ring-red-100 transition">
+                                            <svg class="w-3.5 h-3.5 me-1.5" aria-hidden="true"
+                                                xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                <path stroke="currentColor" stroke-linecap="round"
+                                                    stroke-linejoin="round" stroke-width="2"
+                                                    d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" />
+                                            </svg>
+                                            Delete Assignment
+                                        </button>
+                                    @endif
+                                </div>
                             @endif
 
                             {{-- STUDENT DROPBOX UPLOAD --}}
                             @if (Auth::user()->role === 'student')
                                 @php $mySubmission = $assignment->submissions->where('user_id', Auth::id())->first(); @endphp
-                                <div class="mt-4 pt-4 border-t border-default-medium">
+                                <div class="p-4 mt-4 rounded-base bg-gray-50 border border-default-medium">
                                     @if ($mySubmission)
                                         <p class="text-xs text-emerald-700 font-semibold mb-2">
                                             ✓ Submitted: {{ $mySubmission->original_filename }}
@@ -360,9 +467,9 @@
                                             enctype="multipart/form-data" class="flex flex-wrap items-center gap-3">
                                             @csrf
                                             <input type="file" name="submission_file" required
-                                                class="text-xs border border-default-medium rounded-base">
+                                                class="text-xs border border-default-medium rounded-base bg-white">
                                             <button type="submit"
-                                                class="px-4 py-1.5 text-xs font-medium text-white bg-emerald-700 rounded-base hover:bg-emerald-800">
+                                                class="inline-flex items-center px-4 py-2 text-xs font-medium text-white bg-emerald-700 rounded-base hover:bg-emerald-800 transition">
                                                 {{ $mySubmission ? 'Re-upload Answer' : 'Submit to Dropbox' }}
                                             </button>
                                         </form>
@@ -374,23 +481,25 @@
 
                             {{-- TEACHER VIEW SUBMISSIONS --}}
                             @if (Auth::user()->role === 'teacher')
-                                <div class="mt-4 pt-4 border-t border-default-medium">
+                                <div class="p-4 mt-4 rounded-base bg-gray-50 border border-gray-200">
                                     <div class="flex items-center justify-between mb-2">
-                                        <span class="text-xs font-semibold text-heading">Student Submissions
-                                            ({{ $assignment->submissions->count() }})</span>
-                                        <form action="{{ route('assignments.destroy', $assignment->id) }}" method="POST"
-                                            onsubmit="return confirm('Delete assignment?')">
-                                            @csrf @method('DELETE')
-                                            <button type="submit" class="text-xs text-red-600 hover:underline">Delete
-                                                Assignment</button>
-                                        </form>
+                                        <span class="text-xs font-semibold text-heading">
+                                            Student Submissions ({{ $assignment->submissions->count() }})
+                                        </span>
                                     </div>
-                                    <ul class="text-xs space-y-1">
+                                    <ul class="text-xs space-y-2">
                                         @forelse ($assignment->submissions as $sub)
-                                            <li class="flex justify-between p-2 bg-gray-50 rounded">
-                                                <span>{{ $sub->student->name }} ({{ $sub->original_filename }})</span>
+                                            <li
+                                                class="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-white border border-gray-200 rounded-base">
+                                                <span class="font-medium text-heading">
+                                                    {{ $sub->student->name }}
+                                                    <span
+                                                        class="font-normal text-body">({{ $sub->original_filename }})</span>
+                                                </span>
                                                 <a href="{{ asset('storage/' . $sub->file_path) }}" download
-                                                    class="text-brand font-semibold hover:underline">Download Answer</a>
+                                                    class="inline-flex items-center px-2.5 py-1 text-xs font-medium text-brand bg-blue-50 border border-blue-200 rounded-base hover:bg-brand hover:text-white transition">
+                                                    Download Answer ↓
+                                                </a>
                                             </li>
                                         @empty
                                             <li class="text-body">No submissions yet.</li>
