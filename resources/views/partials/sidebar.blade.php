@@ -57,7 +57,7 @@
             </a>
          </li> 
           <li>
-            <a href="{{ route('events') }}" class="flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">
+            <a href="{{ route('calendar.index') }}" class="flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">
                <i class="fa-regular fa-calendar-check"></i>
                <span class="ms-3">Events/Calender</span>
             </a>

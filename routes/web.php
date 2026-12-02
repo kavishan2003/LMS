@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\AssignmentController;
@@ -19,10 +20,12 @@ Route::get('/', function () {
 });
 
 Route::post('/register', [AuthController::class, 'store'])->name('register.store');
+
 Route::post('/login', [AuthController::class, 'login'])->name('login.store');
+
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware('auth')->group(function () {
 
     // 1. STUDENT ONBOARDING ROUTES
     Route::middleware([PreventDuplicateSubjectSelection::class])->group(function () {
@@ -45,10 +48,6 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/pre/teacher', [TeacherController::class, 'store'])->name('teacher.store');
     });
 
-});
-
-Route::middleware('auth')->group(function () {
-
     Route::get('/dashboard', function () {
         return view('pages.dashboard');
     })->name('dashboard');
@@ -56,10 +55,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard/inbox', function () {
         return view('pages.inbox');
     })->name('inbox');
-
-    // Route::get('/dashboard/profile', function () {
-    //     return view('pages.profile');
-    // })->name('profile');
 
     Route::get('dashboard/profile', [UserController::class, 'show'])->name('profile.show');
 
@@ -73,10 +68,6 @@ Route::middleware('auth')->group(function () {
         ->name('subjects.show');
 
     Route::get('dashboard/users', [UserController::class, 'index'])->name('users');
-
-    Route::get('dashboard/events', function () {
-        return view('pages.events');
-    })->name('events');
 
     Route::get('dashboard/feedback', function () {
         return view('pages.feedback');
@@ -102,6 +93,14 @@ Route::middleware('auth')->group(function () {
     // Student Marks Update
     Route::post('/subjects/{subject_code}/marks', [StudentMarkController::class, 'storeOrUpdate'])->name('marks.update');
 
+    // Event Routes
+    Route::get('/dashboard/calendar', [EventController::class, 'index'])->name('calendar.index');
+
+    Route::post('/dashboard/events', [EventController::class, 'store'])->name('events.store');
+
+    Route::put('/dashboard/events/{event}', [EventController::class, 'update'])->name('events.update');
+
+    Route::delete('/dashboard/events/{event}', [EventController::class, 'destroy'])->name('events.destroy');
 });
 
 Route::get('/login', function () {

@@ -72,7 +72,7 @@
     </div>
 
     <script>
-        // Laravel Controller එකෙන් එන Real Database Data
+        // database data from controller
         const SUBJECTS = @json($subjects);
         const TERMS = @json($terms);
         const records = @json($records);
@@ -112,7 +112,7 @@
                 .filter(r => {
                     const matchTerm = r.term === state.term;
                     const matchSection = state.section === 'all' || r.section === state.section;
-                    // Specific subject එකක් තේරුවොත් ඒ subject එකට ලකුණු තියෙන ළමයි විතරක් පෙන්නනවා
+                    // if a specific subject is selected, only show students who have marks for that subject
                     const hasSubjectMark = state.subject === 'overall' || r.marks[state.subject] !== undefined;
                     return matchTerm && matchSection && hasSubjectMark;
                 })
@@ -155,7 +155,7 @@
         }
 
         function chips(r) {
-            // ඒ ළමයා ලියපු subjects වල ලකුණු විතරක් chips විදිහට පෙන්නනවා
+            // generate subject chips for the student, showing only subjects they have marks for
             const entries = Object.entries(r.marks);
             return `<div class="flex flex-wrap gap-1.5">` + entries.map(([code, mark]) => {
                 const subInfo = SUBJECTS.find(s => s.k === code);

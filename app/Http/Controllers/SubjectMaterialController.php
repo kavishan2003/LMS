@@ -8,13 +8,12 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
-
 class SubjectMaterialController extends Controller
 {
     public function store(Request $request, $subject_code)
     {
         $user = Auth::user();
-        abort_if($user->role !== 'teacher' || !$user->teacher, 403);
+        abort_if($user->role !== 'teacher' || ! $user->teacher, 403);
 
         $request->validate([
             'title' => 'required|string|max:255',
@@ -59,6 +58,7 @@ class SubjectMaterialController extends Controller
         }
 
         $material->delete();
+
         return back()->with('success', 'Material removed successfully!');
     }
 }
