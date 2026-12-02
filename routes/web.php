@@ -7,23 +7,42 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\TeacherController;
+use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\LeaderboardController;
 use App\Http\Controllers\StudentMarkController;
+use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\SubjectMaterialController;
 use App\Http\Controllers\ALStudentSubjectController;
 use App\Http\Controllers\OLStudentSubjectController;
 use App\Http\Middleware\PreventDuplicateSubjectSelection;
 
-Route::get('/', function () {
-    return view('auth.login');
+Route::middleware('guest')->group(function () {
+    // 1. Show "Forgot Password" email input form
+    Route::get('/forgot-password', [PasswordResetController::class, 'showLinkRequestForm'])
+        ->name('password.request');
+
+    // 2. Send password reset link to email
+    Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLinkEmail'])
+        ->name('password.email');
+
+    // 3. Show "Reset Password" form (user clicks this link from their email)
+    Route::get('/reset-password/{token}', [PasswordResetController::class, 'showResetForm'])
+        ->name('password.reset');
+
+    // 4. Update the new password in database
+    Route::post('/reset-password', [PasswordResetController::class, 'resetPassword'])
+        ->name('password.update');
+    Route::get('/', function () {
+        return view('auth.login');
+    });
+
+    Route::post('/register', [AuthController::class, 'store'])->name('register.store');
+
+    Route::post('/login', [AuthController::class, 'login'])->name('login.store');
+
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
-
-Route::post('/register', [AuthController::class, 'store'])->name('register.store');
-
-Route::post('/login', [AuthController::class, 'login'])->name('login.store');
-
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->group(function () {
 
@@ -69,9 +88,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('dashboard/users', [UserController::class, 'index'])->name('users');
 
-    Route::get('dashboard/feedback', function () {
-        return view('pages.feedback');
-    })->name('feedback');
+    // Route::get('dashboard/feedback', function () {
+    //     return view('pages.feedback');
+    // })->name('feedback');
 
     Route::get('dashboard/ContactTeachers', [TeacherController::class, 'index'])->name('ContactTeachers');
 
@@ -101,6 +120,14 @@ Route::middleware('auth')->group(function () {
     Route::put('/dashboard/events/{event}', [EventController::class, 'update'])->name('events.update');
 
     Route::delete('/dashboard/events/{event}', [EventController::class, 'destroy'])->name('events.destroy');
+
+    // Feedback routes
+    Route::get('/dashboard/feedback', [FeedbackController::class, 'index'])->name('feedback.index');
+
+    Route::post('/dashboard/feedback', [FeedbackController::class, 'store'])->name('feedback.store');
+
+    Route::delete('/dashboard/feedback/{feedback}', [FeedbackController::class, 'destroy'])->name('feedback.destroy');
+
 });
 
 Route::get('/login', function () {

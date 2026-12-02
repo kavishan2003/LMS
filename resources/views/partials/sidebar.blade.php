@@ -63,7 +63,7 @@
             </a>
          </li>
          <li>
-            <a href="{{ route('feedback') }}" class="flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">
+            <a href="{{ route('feedback.index') }}" class="flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">
                <i class="fa-solid fa-comment-dots"></i>
                <span class="ms-3">Feedback</span>
             </a>

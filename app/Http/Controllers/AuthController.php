@@ -3,10 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\View\View;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
@@ -29,10 +33,17 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
-        if (Auth::attempt($credentials)) {
+        // if (Auth::attempt($credentials)) {
+        //     $request->session()->regenerate();
+
+        //     return view('pages.dashboard')->with('success', 'logged in successfully!');
+        // }
+
+        // Pass true as the second argument if 'remember' checkbox is checked
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
-            return view('pages.dashboard')->with('success', 'logged in successfully!');
+           return view('pages.dashboard')->with('success', 'logged in successfully!');
         }
 
         return back()->withErrors([
@@ -81,4 +92,6 @@ class AuthController extends Controller
             ->with('success', 'Account created successfully!');
 
     }
+
+    
 }
