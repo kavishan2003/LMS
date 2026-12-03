@@ -8,6 +8,7 @@ use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\LeaderboardController;
 use App\Http\Controllers\OLStudentSubjectController;
 use App\Http\Controllers\PasswordResetController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StudentMarkController;
 use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\SubjectMaterialController;
@@ -78,16 +79,16 @@ Route::middleware('auth')->group(function () {
 
     Route::get('dashboard/profile', [UserController::class, 'show'])->name('profile.show');
 
-    Route::get('dashboard/users', function () {
-        return view('pages.users');
-    })->name('users');
+    // Route::get('dashboard/users', function () {
+    //     return view('pages.users');
+    // })->name('users');
 
     Route::get('dashboard/subjects', [SubjectController::class, 'index'])->name('subjects');
 
     Route::get('/dashboard/subjects/{subject_code}', [SubjectController::class, 'show'])
         ->name('subjects.show');
 
-    Route::get('dashboard/users', [UserController::class, 'index'])->name('users');
+    // Route::get('dashboard/users', [UserController::class, 'index'])->name('users');
 
     // Route::get('dashboard/feedback', function () {
     //     return view('pages.feedback');
@@ -128,6 +129,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/dashboard/feedback', [FeedbackController::class, 'store'])->name('feedback.store');
 
     Route::delete('/dashboard/feedback/{feedback}', [FeedbackController::class, 'destroy'])->name('feedback.destroy');
+
+    // Profile Settings Routes
+    Route::get('/dashboard/profile', [ProfileController::class, 'index'])->name('profile.show');
+    Route::post('/dashboard/profile/photo', [ProfileController::class, 'updatePhoto'])->name('profile.photo.update');
+    Route::delete('/dashboard/profile/photo', [ProfileController::class, 'deletePhoto'])->name('profile.photo.delete');
+    Route::put('/dashboard/profile/general', [ProfileController::class, 'updateGeneral'])->name('profile.general.update');
+    Route::put('/dashboard/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
+    Route::delete('/dashboard/profile', [ProfileController::class, 'destroyAccount'])->name('profile.destroy');
 
 });
 

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Login')
+@section('title', 'Reset Password')
 
 <div class="bg-gray-50 flex items-center justify-center min-h-screen px-4">
     <div class="w-full max-w-md bg-white border border-gray-200 rounded-lg shadow-xs p-6 sm:p-8">

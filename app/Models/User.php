@@ -18,6 +18,8 @@ use Illuminate\Notifications\Notifiable;
     'gender',
     'role',
     'dob',
+    'address',
+    'nic',
     'profile_photo_path',
     'password', ])]
 #[Hidden(['password', 'remember_token'])]

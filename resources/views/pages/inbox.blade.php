@@ -8,8 +8,11 @@
     <div class="p-4 border-2 border-gray-200 border-dashed rounded-lg">
 
        
+      <div class="max-h-screen max-w-7xl">
+        Coming soon...
+      </div>
 
-<div id="accordion-collapse-2" data-accordion="collapse" class="rounded-base border border-default overflow-hidden shadow-xs">
+{{-- <div id="accordion-collapse-2" data-accordion="collapse" class="rounded-base border border-default overflow-hidden shadow-xs">
   <h2 id="accordion-collapse-heading-6">
     <button type="button" class="flex items-center justify-between w-full p-5 font-medium rtl:text-right text-body rounded-t-base border border-t-0 border-x-0 border-b-default hover:text-heading hover:bg-neutral-secondary-medium gap-3" data-accordion-target="#accordion-collapse-body-6" aria-expanded="true" aria-controls="accordion-collapse-body-6">
       <span>What is Flowbite?</span>
@@ -82,7 +85,7 @@
       </ul>
     </div>
   </div>
-</div>
+</div> --}}
 
     </div>
 @endsection
