@@ -40,7 +40,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
-            return view('pages.dashboard')->with('success', 'logged in successfully!');
+            return redirect()->route('dashboard')->with('success', 'logged in successfully!');
         }
 
         return back()->withErrors([

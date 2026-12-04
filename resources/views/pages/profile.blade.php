@@ -198,7 +198,7 @@
                             {{-- Role (Read-only) --}}
                             <div class="col-span-6 sm:col-span-3">
                                 <label for="role" class="block mb-2 text-sm font-medium text-gray-900">Role</label>
-                                <input type="text" id="role" value="{{ ucfirst($user->role) }}" readonly
+                                <input type="text" id="role" value="{{ ucfirst($user->role) }}" readonly disabled
                                     class="bg-gray-100 border border-gray-300 text-gray-500 sm:text-sm rounded-lg block w-full p-2.5 cursor-not-allowed">
                             </div>
 

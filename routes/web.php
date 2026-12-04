@@ -3,6 +3,7 @@
 use App\Http\Controllers\ALStudentSubjectController;
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\LeaderboardController;
@@ -69,9 +70,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/pre/teacher', [TeacherController::class, 'store'])->name('teacher.store');
     });
 
-    Route::get('/dashboard', function () {
-        return view('pages.dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/dashboard/inbox', function () {
         return view('pages.inbox');
