@@ -223,12 +223,12 @@
 
                             </p>
                             <p class="text-sm text-body truncate" role="none">
-                                {{-- @if (Auth::user()->grade_label)
-                                    <span class="text-sm ms-10 font-medium text-gray-600">
+                                <span class="text-sm capitalize" style="">{{ Auth::user()->role }}</span>
+                                @if (Auth::user()->grade_label)
+                                    <span class="text-sm font-medium text-gray-600">
                                         ({{ Auth::user()->grade_label }} )
                                     </span><br>
-                                @endif --}}
-                                <span class="text-sm capitalize" style="">{{ Auth::user()->role }}</span>
+                                @endif
                             </p>
                         </div>
                         <ul class="p-2 text-sm text-body font-medium" role="none">

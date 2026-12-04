@@ -213,7 +213,7 @@
                             <p class="text-xs text-gray-500 mt-0.5">Access notes &amp; past papers</p>
                         </a>
 
-                        <a href="{{ url('/dashboard/teachers') }}"
+                        <a href="{{ url('/dashboard/ContactTeachers') }}"
                             class="p-3.5 border border-gray-200 rounded-lg hover:border-blue-500 hover:bg-blue-50/50 transition">
                             <p class="text-sm font-semibold text-gray-900">Contact Teachers</p>
                             <p class="text-xs text-gray-500 mt-0.5">Ask subject questions</p>

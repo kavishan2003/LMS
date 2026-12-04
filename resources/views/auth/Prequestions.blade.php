@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Login')
+@section('title', 'Pre')
 
 
 <div class="max-w-7xl  rounded-base  mx-auto p-6 mt-5">

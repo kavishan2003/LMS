@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Register')
+@section('title', 'Teacher form')
 
 <div class="max-w-5xl border border-default rounded-base shadow-xs mx-auto px-6 py-8 mt-10">
 
